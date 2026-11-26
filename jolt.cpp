@@ -998,14 +998,17 @@ HL_PRIM void HL_NAME(body_lock_interface_lock_read)(BodyLockInterface* body_lock
 	BodyLockRead lock(*body_lock_interface, BodyID(bodyID));
 	hl_blocking(false);
 	
+	const Body* body;
 	if (lock.Succeeded()) {
-		const Body &body = lock.GetBody();
-		
-		if(callback->hasValue) {
-			((void(*)(void*, const Body*))callback->fun)(callback->value, &body);
-		} else {
-			((void(*)(const Body*))callback->fun)(&body);
-		}
+		body = &lock.GetBody();
+	} else {
+		body = NULL;
+	}
+
+	if(callback->hasValue) {
+		((void(*)(void*, const Body*))callback->fun)(callback->value, body);
+	} else {
+		((void(*)(const Body*))callback->fun)(body);
 	}
 }
 DEFINE_PRIM(_VOID, body_lock_interface_lock_read, BODYLOCKIF _I32 _FUN(_VOID, BODY));

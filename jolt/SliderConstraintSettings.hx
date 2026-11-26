@@ -14,5 +14,7 @@ abstract SliderConstraintSettings(hl.Abstract<"SliderConstraintSettings">) {
         return new SliderConstraint(_create(body1, body2));
     }
 
+    public function destroy() {}
+
     @:hlNative("jolt", "slider_constraint_settings_create") function _create(body1:Body, body2:Body):ConstraintRef return null;
 }

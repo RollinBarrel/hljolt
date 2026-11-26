@@ -1800,11 +1800,14 @@ HL_PRIM _ShapeRef* HL_NAME(shape_scaled_get_inner_shape)(_ShapeRef* shape) {
 DEFINE_PRIM(SHAPE, shape_scaled_get_inner_shape, SHAPE);
 
 HL_PRIM DistanceConstraintSettings* HL_NAME(distance_constraint_settings_alloc)() {
-	DistanceConstraintSettings* d = (DistanceConstraintSettings*)hl_gc_alloc_noptr(sizeof(DistanceConstraintSettings));
-	new (d) DistanceConstraintSettings();
-	return d;
+	return new DistanceConstraintSettings();
 }
 DEFINE_PRIM(DISTANCECONSTRAINTSETTINGS, distance_constraint_settings_alloc, _NO_ARG);
+
+HL_PRIM void HL_NAME(distance_constraint_settings_destroy)(DistanceConstraintSettings* settings) {
+	delete settings;
+}
+DEFINE_PRIM(_VOID, distance_constraint_settings_destroy, DISTANCECONSTRAINTSETTINGS);
 
 HL_PRIM void HL_NAME(distance_constraint_settings_set_point1)(DistanceConstraintSettings* constraint, DVec3* pos) {
 	constraint->mPoint1.Set(pos->mF64[0], pos->mF64[1], pos->mF64[2]);
@@ -1828,11 +1831,14 @@ HL_PRIM _ConstraintRef* HL_NAME(distance_constraint_settings_create)(DistanceCon
 DEFINE_PRIM(CONSTRAINT, distance_constraint_settings_create, DISTANCECONSTRAINTSETTINGS BODY BODY);
 
 HL_PRIM SliderConstraintSettings* HL_NAME(slider_constraint_settings_alloc)() {
-	SliderConstraintSettings* d = (SliderConstraintSettings*)hl_gc_alloc_noptr(sizeof(SliderConstraintSettings));
-	new (d) SliderConstraintSettings();
-	return d;
+	return new SliderConstraintSettings();
 }
 DEFINE_PRIM(SLIDERCONSTRAINTSETTINGS, slider_constraint_settings_alloc, _NO_ARG);
+
+HL_PRIM void HL_NAME(slider_constraint_settings_destroy)(SliderConstraintSettings* settings) {
+	delete settings;
+}
+DEFINE_PRIM(_VOID, slider_constraint_settings_destroy, SLIDERCONSTRAINTSETTINGS);
 
 HL_PRIM void HL_NAME(slider_constraint_settings_set_slider_axis)(SliderConstraintSettings* constraint, DVec3* axis) {
 	constraint->SetSliderAxis(Vec3Arg(axis->mF64[0], axis->mF64[1], axis->mF64[2]));

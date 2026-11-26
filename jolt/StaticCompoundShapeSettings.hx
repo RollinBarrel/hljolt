@@ -8,4 +8,6 @@ abstract StaticCompoundShapeSettings(hl.Abstract<"StaticCompoundShapeSettings">)
 
     public function addShape(position:Vector4, rotation:Vector4, shape:ShapeRef, userData:Int):Void {}
     public function create():ShapeRef return null;
+
+    public function destroy() {}
 }

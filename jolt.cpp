@@ -803,11 +803,14 @@ HL_PRIM _ShapeRef* HL_NAME(convex_hull_shape_create)(varray* inPoints, double in
 DEFINE_PRIM(SHAPE, convex_hull_shape_create, _ARR _F64 PHYSMAT);
 
 HL_PRIM StaticCompoundShapeSettings* HL_NAME(static_compound_shape_settings_alloc)() {
-	StaticCompoundShapeSettings* d = (StaticCompoundShapeSettings*)hl_gc_alloc_noptr(sizeof(StaticCompoundShapeSettings));
-	new (d) StaticCompoundShapeSettings();
-	return d;
+	return new StaticCompoundShapeSettings();
 }
 DEFINE_PRIM(STATICCOMPOUNDSHAPESETTINGS, static_compound_shape_settings_alloc, _NO_ARG);
+
+HL_PRIM void HL_NAME(static_compound_shape_settings_destroy)(StaticCompoundShapeSettings* settings) {
+	delete settings;
+}
+DEFINE_PRIM(_VOID, static_compound_shape_settings_destroy, STATICCOMPOUNDSHAPESETTINGS);
 
 HL_PRIM void HL_NAME(static_compound_shape_settings_add_shape)(StaticCompoundShapeSettings* settings, DVec3* inPosition, DVec3* inRotation, _ShapeRef* inShape, int inUserData) {
 	settings->AddShape(

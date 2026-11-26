@@ -1885,6 +1885,11 @@ HL_PRIM SpringSettings* HL_NAME(constraint_distance_get_limits_spring_settings)(
 }
 DEFINE_PRIM(_STRUCT, constraint_distance_get_limits_spring_settings, CONSTRAINT);
 
+HL_PRIM double HL_NAME(constraint_distance_get_total_lambda_position)(_ConstraintRef* ref) {
+	return ((DistanceConstraint*)ref->ref)->GetTotalLambdaPosition();
+}
+DEFINE_PRIM(_F64, constraint_distance_get_total_lambda_position, CONSTRAINT);
+
 HL_PRIM double HL_NAME(constraint_slider_get_current_position)(_ConstraintRef* ref) {
 	return ((SliderConstraint*)ref->ref)->GetCurrentPosition();
 }

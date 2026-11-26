@@ -10,6 +10,7 @@ abstract ConstraintRef(hl.Abstract<"_ConstraintRef">) {
 
     public function distanceSetDistance(min:Float, max:Float) {}
     public function distanceGetLimitsSpringSettings():SpringSettings return null;
+    public function distanceGetTotalLambdaPosition():Float return -1.;
 
     public function sliderGetCurrentPosition():Float return -1.;
     public function sliderSetMaxFrictionForce(friction:Float) {}

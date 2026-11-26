@@ -15,4 +15,6 @@ abstract Body(hl.Abstract<"Body">) {
     public function getWorldSpaceSurfaceNormal(subShapeID:Int, pos:Vector4):Vector4 return null;
     public function saveState(state:StateRecorder) {}
     public function restoreState(state:StateRecorder) {}
+
+    static public function fixedToWorld():Body return null;
 }

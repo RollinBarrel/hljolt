@@ -1702,6 +1702,11 @@ HL_PRIM void HL_NAME(body_restore_state)(Body* body, _StateRecorder* stateRec) {
 }
 DEFINE_PRIM(_VOID, body_restore_state, BODY STATEREC);
 
+HL_PRIM Body* HL_NAME(body_fixed_to_world)() {
+	return &Body::sFixedToWorld;
+}
+DEFINE_PRIM(BODY, body_fixed_to_world, _NO_ARG);
+
 HL_PRIM double HL_NAME(motion_properties_get_inverse_mass)(MotionProperties* motion_properties) {
 	return motion_properties->GetInverseMass();
 }
